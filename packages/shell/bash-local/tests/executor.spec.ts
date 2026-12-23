@@ -69,24 +69,24 @@ describe('LocalBashExecutor.run', () => {
   it('stamps every non-interactive git prompt guard in the tool shell', async () => {
     expect(ENV_OVERRIDES).toMatchObject({
       GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', SSH_ASKPASS: '',
-      SSH_ASKPASS_REQUIRE: 'never', LC_ALL: 'C',
+      SSH_ASKPASS_REQUIRE: 'never', GCM_INTERACTIVE: 'never', LC_ALL: 'C',
     })
     const { bash } = await setup()
-    const result = await run(bash, bash.resolve({ command: 'printf %s "${GIT_TERMINAL_PROMPT:-unset}"' }))
-    expect(result.stdout.text).toBe('0')
+    const result = await run(bash, bash.resolve({ command: 'printf %s "${GIT_TERMINAL_PROMPT:-unset} ${GCM_INTERACTIVE:-unset}"' }))
+    expect(result.stdout.text).toBe('0 never')
   })
 
   it('lets a trusted caller override every git prompt guard', async () => {
     const { bash } = await setup()
     const result = await run(bash, bash.resolve({
-      command: 'printf "%s|%s|%s|%s|%s" "${GIT_TERMINAL_PROMPT:-unset}" "${GIT_ASKPASS-unset}" "${SSH_ASKPASS-unset}" "${SSH_ASKPASS_REQUIRE:-unset}" "${LC_ALL:-unset}"',
+      command: 'printf "%s|%s|%s|%s|%s|%s" "${GIT_TERMINAL_PROMPT:-unset}" "${GIT_ASKPASS-unset}" "${SSH_ASKPASS-unset}" "${SSH_ASKPASS_REQUIRE:-unset}" "${GCM_INTERACTIVE:-unset}" "${LC_ALL:-unset}"',
       env: {
         GIT_TERMINAL_PROMPT: '1', GIT_ASKPASS: 'custom-git-askpass',
         SSH_ASKPASS: 'custom-ssh-askpass', SSH_ASKPASS_REQUIRE: 'force',
-        LC_ALL: 'en_US.UTF-8',
+        GCM_INTERACTIVE: 'auto', LC_ALL: 'en_US.UTF-8',
       },
     }))
-    expect(result.stdout.text).toBe('1|custom-git-askpass|custom-ssh-askpass|force|en_US.UTF-8')
+    expect(result.stdout.text).toBe('1|custom-git-askpass|custom-ssh-askpass|force|auto|en_US.UTF-8')
   })
 
   it.skipIf(!hasGit)('keeps askpass out of git credential prompts in the tool shell', async () => {

@@ -243,7 +243,7 @@ describe('spawn construction (pure, every platform)', () => {
     expect(ENCODING_PREAMBLE).toContain('$OutputEncoding')
     expect(subprocess.specs[0]!.env).toMatchObject({
       GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', SSH_ASKPASS: '',
-      SSH_ASKPASS_REQUIRE: 'never', LC_ALL: 'C',
+      SSH_ASKPASS_REQUIRE: 'never', GCM_INTERACTIVE: 'never', LC_ALL: 'C',
     })
   })
 

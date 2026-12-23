@@ -19,10 +19,11 @@ import { clampTimeout, deadline, MAX_TIMER_DELAY_MS, timeoutOf } from '@deepseek
 
 /**
  * Model-friendly environment overrides: disable colors and pagers that garble
- * output, and disable every interactive git credential path — terminal prompt
- * or askpass — that would block a non-interactive tool shell. Bash-tool policy
- * — merged first into the spawn's explicit env, so a trusted caller's own entry
- * still wins; the subprocess service applies its credential scrub independently.
+ * output, and disable every interactive git credential path — terminal prompt,
+ * askpass, or a credential manager's own desktop UI — that would block a
+ * non-interactive tool shell. Bash-tool policy — merged first into the spawn's
+ * explicit env, so a trusted caller's own entry still wins; the subprocess
+ * service applies its credential scrub independently.
  */
 export const ENV_OVERRIDES = {
   NO_COLOR: '1',
@@ -33,6 +34,7 @@ export const ENV_OVERRIDES = {
   GIT_ASKPASS: '',
   SSH_ASKPASS: '',
   SSH_ASKPASS_REQUIRE: 'never',
+  GCM_INTERACTIVE: 'never',
   LC_ALL: 'C',
 } as const
 

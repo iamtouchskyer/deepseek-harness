@@ -29,9 +29,10 @@ import { resolvePwshPath } from './resolve.ts'
 /**
  * Model-friendly environment overrides for PowerShell: disable colors and
  * pagers that would garble tool output, and disable every interactive git
- * credential path — terminal prompt or askpass — that would block a
- * non-interactive tool shell. `TERM=dumb` is a POSIX concept and is
- * deliberately absent; `NO_COLOR` is honored by modern pwsh renderers.
+ * credential path — terminal prompt, askpass, or a credential manager's own
+ * desktop UI — that would block a non-interactive tool shell. `TERM=dumb` is a
+ * POSIX concept and is deliberately absent; `NO_COLOR` is honored by modern pwsh
+ * renderers.
  */
 export const ENV_OVERRIDES = {
   NO_COLOR: '1',
@@ -41,6 +42,7 @@ export const ENV_OVERRIDES = {
   GIT_ASKPASS: '',
   SSH_ASKPASS: '',
   SSH_ASKPASS_REQUIRE: 'never',
+  GCM_INTERACTIVE: 'never',
   LC_ALL: 'C',
 } as const
 
